@@ -36,10 +36,9 @@ def create_wav_dataset(folder_path, max_depth=2):
         except PermissionError:
             print(f"Permission denied: {current_path}")
     
-    # Start scanning from depth 0
     scan_directory(folder_path, 0)
     
-    # Create DataFrame
+
     df = pd.DataFrame(wav_files)
     
     if df.empty:
@@ -51,18 +50,14 @@ def create_wav_dataset(folder_path, max_depth=2):
 
 # Example usage
 if __name__ == "__main__":
-    # Get input from user
     path = input("Enter the folder path: ")
     depth = int(input("Enter maximum nesting level (default 2): ") or 2)
     
-    # Create dataset
     dataset = create_wav_dataset(path, depth)
     
-    # Display results
     print("\nDataset created:")
     print(dataset.head())
     
-    # Optionally save to CSV
     save_csv = input("\nSave to CSV? (y/n): ").lower() == 'y'
     if save_csv:
         output_file = "wav_dataset.csv"
