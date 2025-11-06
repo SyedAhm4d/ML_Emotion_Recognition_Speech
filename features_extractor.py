@@ -1,22 +1,18 @@
-import dotenv,os
+import dotenv
+import os
 import librosa
 import numpy as np
 import pandas as pd
 from tqdm import tqdm
-dotenv.load_dotenv()    
 
-csv=os.getenv("emotion_prediction")
+dotenv.load_dotenv()
+csv = os.getenv("emotion_prediction")
 
-MAX_PAD_LEN = 175 
+MAX_PAD_LEN = 175
 
 def extract_features(file_path):
-    """
-    Extracts the full MFCC sequence and pads/truncates 
-    it to a fixed length (MAX_PAD_LEN).
-    """
     try:
-        audio, sample_rate = librosa.load(file_path, sr=None) 
-        
+        audio, sample_rate = librosa.load(file_path, sr=None)
         mfccs = librosa.feature.mfcc(y=audio, sr=sample_rate, n_mfcc=40)
         
         if mfccs.shape[1] > MAX_PAD_LEN:
@@ -24,7 +20,7 @@ def extract_features(file_path):
         else:
             pad_width = MAX_PAD_LEN - mfccs.shape[1]
             mfccs = np.pad(mfccs, pad_width=((0, 0), (0, pad_width)), mode='constant')
-            
+        
         return mfccs
         
     except Exception as e:
@@ -32,13 +28,11 @@ def extract_features(file_path):
         return None
 
 def process_dataset():
-    # Load the CSV dataset
     dataset_path = r".\preparations\wav_dataset.csv"
     df = pd.read_csv(dataset_path)
     print(df.columns)
     
     results = []
-    n=0
     for index, row in tqdm(df.iterrows()):
         file_path = row['file_path']
         filename = row['filename'].split('.')[0]
@@ -50,7 +44,7 @@ def process_dataset():
         
         if features is not None:
             results.append({
-                'filepath':file_path,
+                'filepath': file_path,
                 'age': age,
                 'emotion': emotion,
                 'features': features.tolist()

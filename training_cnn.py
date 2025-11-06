@@ -6,19 +6,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import classification_report, confusion_matrix
 
-# --- TensorFlow and Keras Imports ---
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.utils import to_categorical
 from tensorflow.keras.layers import (
-    Dense, 
-    Dropout, 
-    Activation, 
-    Input,
-    Conv1D, 
-    MaxPooling1D, 
-    LSTM, 
-    BatchNormalization
+    Dense, Dropout, Input, Conv1D, MaxPooling1D, LSTM, BatchNormalization
 )
 
 df = pd.read_csv(r".\processed_features.csv")

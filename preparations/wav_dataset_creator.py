@@ -3,16 +3,6 @@ import pandas as pd
 from pathlib import Path
 
 def create_wav_dataset(folder_path, max_depth=2):
-    """
-    Scans a folder for .wav files up to specified nesting level and creates a pandas dataset.
-    
-    Args:
-        folder_path (str): Path to the folder to scan
-        max_depth (int): Maximum nesting level to search (default: 2)
-    
-    Returns:
-        pd.DataFrame: Dataset with file paths and values derived from filenames
-    """
     wav_files = []
     folder_path = Path(folder_path)
     
@@ -48,7 +38,6 @@ def create_wav_dataset(folder_path, max_depth=2):
     print(f"Found {len(df)} .wav files")
     return df
 
-# Example usage
 if __name__ == "__main__":
     path = input("Enter the folder path: ")
     depth = int(input("Enter maximum nesting level (default 2): ") or 2)
